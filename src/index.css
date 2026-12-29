@@ -1,0 +1,252 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #060507;
+    color: #f5efe6;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #060507;
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+
+  /* Subtle dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #08060a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2b2229;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ff6b1a;
+  }
+}
+
+/* Ambient ultra-dark devotional lighting canvas */
+.ksl-ambient-bg {
+  background-color: #060507;
+  background-image:
+    radial-gradient(ellipse 68% 44% at 50% -6%, rgba(255, 107, 26, 0.24), transparent 64%),
+    radial-gradient(ellipse 46% 36% at 16% 18%, rgba(245, 185, 66, 0.14), transparent 60%),
+    radial-gradient(ellipse 46% 36% at 86% 22%, rgba(232, 76, 136, 0.16), transparent 60%),
+    radial-gradient(ellipse 70% 42% at 50% 108%, rgba(255, 107, 26, 0.10), transparent 62%);
+}
+
+/* Divine halo glow behind Shree Khatu Shyam Ji hero portrait */
+@keyframes kslAuraBreath {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.ksl-aura-ring {
+  animation: kslAuraBreath 5.5s ease-in-out infinite;
+}
+
+/* Recessed / Khacha-style slot for APP cards */
+.ksl-app-slot {
+  background: linear-gradient(180deg, #070509 0%, #0d0a10 100%);
+  box-shadow:
+    inset 0 3px 14px rgba(0, 0, 0, 0.92),
+    inset 0 0 0 1px rgba(255, 122, 26, 0.14),
+    0 1px 0 rgba(245, 185, 66, 0.09);
+}
+
+/* Elegant lift-up then settle-into-slot animation for APP cards */
+@keyframes kslSlotSettle {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.94);
+  }
+  52% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ksl-app-card-inner {
+  background: linear-gradient(180deg, #161118 0%, #0f0b12 100%);
+  box-shadow:
+    0 10px 24px -10px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(245, 185, 66, 0.16);
+  animation: kslSlotSettle 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease;
+}
+
+.ksl-app-card-inner:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 16px 32px -10px rgba(255, 107, 26, 0.25),
+    0 0 0 1px rgba(255, 107, 26, 0.45);
+}
+
+.ksl-app-card-inner:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Thin dark-orange VIP top strip */
+.ksl-vip-strip {
+  background: linear-gradient(90deg, #9a3412 0%, #ff6b1a 48%, #f5b942 82%, #9a3412 100%);
+  box-shadow: 0 2px 10px rgba(255, 107, 26, 0.45);
+}
+
+/* Golden shimmer button effect */
+.ksl-btn-primary {
+  background: linear-gradient(135deg, #ff7b1c 0%, #e65100 55%, #d97706 100%);
+  box-shadow:
+    0 10px 28px -8px rgba(255, 107, 26, 0.58),
+    inset 0 1px 0 rgba(255, 240, 200, 0.35);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), filter 160ms ease, box-shadow 160ms ease;
+}
+
+.ksl-btn-primary:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    0 14px 34px -8px rgba(255, 107, 26, 0.72),
+    inset 0 1px 0 rgba(255, 240, 200, 0.45);
+}
+
+.ksl-btn-primary:active {
+  transform: scale(0.985);
+}
+
+/* Elevated dark obsidian panel */
+.ksl-panel {
+  background: linear-gradient(180deg, rgba(20, 15, 22, 0.92) 0%, rgba(12, 9, 14, 0.96) 100%);
+  border: 1px solid rgba(245, 185, 66, 0.14);
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.9);
+}
+
+/* Subtle horizontal shimmer line */
+.ksl-hairline-glow {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 107, 26, 0.48) 30%,
+    rgba(245, 185, 66, 0.65) 50%,
+    rgba(232, 76, 136, 0.42) 70%,
+    transparent 100%
+  );
+}
+
+/* Modal & sheet entrance */
+@keyframes kslModalRise {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ksl-modal-rise {
+  animation: kslModalRise 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Hide scrollbars on horizontal category tab strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Screenshot-inspired VIP Glowing App Card (2-column amber glow box + top VIP tab) */
+.ksl-vip-app-card {
+  background:
+    radial-gradient(ellipse 92% 72% at 50% 8%, rgba(168, 72, 16, 0.36) 0%, rgba(58, 25, 9, 0.28) 48%, rgba(14, 10, 14, 0.96) 100%);
+  border: 1px solid rgba(255, 118, 26, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 185, 105, 0.22),
+    inset 0 0 28px rgba(255, 107, 26, 0.1),
+    0 16px 34px -18px rgba(0, 0, 0, 0.95);
+  animation: kslSlotSettle 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.ksl-vip-app-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 150, 50, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 145, 0.32),
+    0 20px 38px -14px rgba(255, 107, 26, 0.35);
+}
+
+.ksl-vip-app-card:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.ksl-vip-top-badge {
+  background: linear-gradient(180deg, #ff7b1c 0%, #c2410c 100%);
+  box-shadow:
+    0 6px 18px -4px rgba(255, 107, 26, 0.72),
+    inset 0 1px 0 rgba(255, 232, 195, 0.5);
+}
+
+.ksl-open-app-btn {
+  background: linear-gradient(180deg, #3c2a7a 0%, #2a1d59 100%);
+  border: 1px solid rgba(155, 130, 240, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(220, 210, 255, 0.25),
+    0 8px 20px -10px rgba(76, 56, 170, 0.7);
+  transition: filter 160ms ease, transform 160ms ease, border-color 160ms ease;
+}
+
+.ksl-vip-app-card:hover .ksl-open-app-btn {
+  filter: brightness(1.16);
+  border-color: rgba(190, 170, 255, 0.72);
+}
+
+/* Server Viewer Loading Progress Bar */
+@keyframes kslServerProgress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.ksl-server-progress {
+  animation: kslServerProgress 1.3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ksl-aura-ring,
+  .ksl-app-card-inner,
+  .ksl-vip-app-card,
+  .ksl-server-progress,
+  .ksl-modal-rise {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "KHATU SHYAM LEARNING",
+  "description": "Ultra-dark VIP education and digital resources platform with real-time member approvals, device-bound access, protected server-side links, and a dedicated admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
